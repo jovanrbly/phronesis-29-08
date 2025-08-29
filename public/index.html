@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Deposit</title>
+        <script src="https://cdn.rebilly.com/cashier/@latest/main.js" type="text/javascript"></script>
+        <script src="/deposit.js" type="text/javascript" defer></script>
+        <style>
+            .currency-selector {
+                margin: 20px 0;
+                padding: 20px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                background-color: #f9f9f9;
+            }
+            .currency-selector h3 {
+                margin: 0 0 15px 0;
+                color: #333;
+            }
+            .currency-options {
+                display: flex;
+                gap: 20px;
+            }
+            .currency-option {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .currency-option input[type="radio"] {
+                margin: 0;
+            }
+            .currency-option label {
+                font-weight: 500;
+                cursor: pointer;
+            }
+            .proceed-btn {
+                margin-top: 15px;
+                padding: 10px 20px;
+                background-color: #007bff;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 16px;
+            }
+            .proceed-btn:hover {
+                background-color: #0056b3;
+            }
+            .proceed-btn:disabled {
+                background-color: #ccc;
+                cursor: not-allowed;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="currency-selector">
+            <h3>Select Currency</h3>
+            <div class="currency-options">
+                <div class="currency-option">
+                    <input type="radio" id="usd" name="currency" value="USD" checked>
+                    <label for="usd">USD</label>
+                </div>
+                <div class="currency-option">
+                    <input type="radio" id="cad" name="currency" value="CAD">
+                    <label for="cad">CAD</label>
+                </div>
+            </div>
+            <button class="proceed-btn" onclick="proceedWithCurrency()">Proceed to Deposit</button>
+        </div>
+        <div id="deposit" style="display: none;"></div>
+    </body>
+</html>
