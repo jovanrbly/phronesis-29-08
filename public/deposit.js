@@ -9,7 +9,7 @@ async function proceedWithCurrency() {
 }
 
 async function setup(currency = 'USD') {
-    const response = await fetch("http://localhost:8080/create-cashier", {
+    const response = await fetch("/create-cashier", {
         method: "POST",
         headers: {
             Accept: "application/json",
